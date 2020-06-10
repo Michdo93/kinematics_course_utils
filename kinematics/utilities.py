@@ -42,7 +42,7 @@ def spawn_coke_can(name, pose):
 def spawn_table(name, pose):
     rospy.wait_for_service("/gazebo/spawn_sdf_model")
     spawn_model = rospy.ServiceProxy("/gazebo/spawn_sdf_model", SpawnModel)
-    with open("/home/user/simulation_ws/src/course_simulation/models/table/model.sdf", "r") as f:
+    with open("/usr/share/gazebo/models/table/model.sdf", "r") as f:
         model_xml = f.read()
     spawn_model(name, model_xml, "", pose, "world")
 
