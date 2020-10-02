@@ -35,14 +35,16 @@ def reset_world():
 def spawn_coke_can(name, pose):
     rospy.wait_for_service("/gazebo/spawn_sdf_model")
     spawn_model = rospy.ServiceProxy("/gazebo/spawn_sdf_model", SpawnModel)
-    with open("/usr/share/gazebo/models/coke_can/model.sdf", "r") as f:
+    #with open("/usr/share/gazebo/models/coke_can/model.sdf", "r") as f:
+    with open("/home/user/.gazebo/models/coke_can/model.sdf", "r") as f:
         model_xml = f.read()
     spawn_model(name, model_xml, "", pose, "world")
 
 def spawn_table(name, pose):
     rospy.wait_for_service("/gazebo/spawn_sdf_model")
     spawn_model = rospy.ServiceProxy("/gazebo/spawn_sdf_model", SpawnModel)
-    with open("/usr/share/gazebo/models/table/model.sdf", "r") as f:
+    #with open("/usr/share/gazebo/models/table/model.sdf", "r") as f:
+    with open("/home/user/.gazebo/models/table/model.sdf", "r") as f:
         model_xml = f.read()
     spawn_model(name, model_xml, "", pose, "world")
 
