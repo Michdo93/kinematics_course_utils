@@ -13,6 +13,7 @@ def plot_trajectory(position, waypoints=None):
 def plot_error(waypoints, ref):
     error = np.linalg.norm(np.array(waypoints) - np.array(ref), axis=1)
     plt.plot(error,'-*',mec='orange',mfc='orange');
+    plt.show()
     
 def plot_cleaning(trajectory):
     x, y = zip(*trajectory)
