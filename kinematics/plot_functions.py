@@ -8,6 +8,7 @@ def plot_trajectory(position, waypoints=None):
         x, y = zip(*waypoints)
         plt.plot(x,y,'*')
     plt.axis('equal');
+    plt.show()
 
 def plot_error(waypoints, ref):
     error = np.linalg.norm(np.array(waypoints) - np.array(ref), axis=1)
@@ -25,4 +26,5 @@ def plot_cleaning(trajectory):
     ax.set_ylim((-13, 2))
     for i in range(0,n):
         ax.add_artist(plt.Circle((x[i],y[i]),r))
+    plt.show()
         
